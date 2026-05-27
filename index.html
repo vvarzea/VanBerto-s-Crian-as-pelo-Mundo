@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>VanBerto's — Crianças do Mundo 🌍</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#ff6b35;--gold:#FFD700;--pink:#ff6eb4;--cyan:#7ee8ff;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{min-height:100vh;overscroll-behavior:none;user-select:none;-webkit-user-select:none;}
+body{
+  font-family:'Nunito',sans-serif;
+  background:
+    radial-gradient(ellipse at 15% 25%,rgba(255,107,53,.28) 0%,transparent 55%),
+    radial-gradient(ellipse at 85% 65%,rgba(80,60,200,.22) 0%,transparent 55%),
+    radial-gradient(ellipse at 50% 90%,rgba(255,180,0,.14) 0%,transparent 50%),
+    radial-gradient(ellipse at 70% 10%,rgba(0,200,150,.13) 0%,transparent 45%),
+    linear-gradient(160deg,#0d0418 0%,#130620 40%,#0a0a20 100%);
+  min-height:100vh;overflow-x:hidden;touch-action:pan-y;
+}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 5% 8%,rgba(255,255,255,.9),transparent),
+    radial-gradient(2px 2px at 14% 55%,rgba(255,200,100,.8),transparent),
+    radial-gradient(1.5px 1.5px at 22% 20%,rgba(255,140,80,.7),transparent),
+    radial-gradient(1px 1px at 33% 78%,rgba(100,200,255,.7),transparent),
+    radial-gradient(2px 2px at 41% 38%,rgba(255,255,255,.85),transparent),
+    radial-gradient(1px 1px at 58% 12%,rgba(180,255,180,.7),transparent),
+    radial-gradient(2px 2px at 74% 32%,rgba(255,255,255,.75),transparent),
+    radial-gradient(1px 1px at 90% 15%,rgba(255,255,255,.9),transparent);
+  animation:starsTwinkle 3.5s ease-in-out infinite alternate;
+}
+@keyframes starsTwinkle{0%{opacity:.5}50%{opacity:1}100%{opacity:.65}}
+.fact-toast{
+  position:fixed;bottom:7rem;left:50%;transform:translateX(-50%) translateY(20px);
+  background:linear-gradient(135deg,rgba(40,10,60,.97),rgba(20,5,35,.97));
+  border:2px solid rgba(255,215,0,.5);border-radius:18px;
+  padding:.7rem 1.1rem;max-width:min(340px,88vw);
+  font-family:'Fredoka One',cursive;font-size:.82rem;color:#FFD700;
+  text-align:center;pointer-events:none;z-index:400;
+  box-shadow:0 0 0 1px rgba(255,107,53,.22),0 8px 32px rgba(0,0,0,.5);
+  opacity:0;transition:opacity .35s,transform .35s cubic-bezier(.34,1.56,.64,1);
+}
+.fact-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.overall-bar-wrap{
+  width:100%;max-width:840px;padding:0 .25rem;
+  background:rgba(255,215,0,.07);border-radius:50px;
+  border:1.5px solid rgba(255,215,0,.25);
+  padding:.38rem .9rem;display:flex;align-items:center;gap:.7rem;
+}
+.overall-label{font-family:'Fredoka One',cursive;font-size:.78rem;color:rgba(255,215,0,.7);white-space:nowrap;}
+.overall-track{flex:1;height:8px;background:rgba(255,255,255,.08);border-radius:50px;overflow:hidden;}
+.overall-fill{height:100%;width:0%;border-radius:50px;background:linear-gradient(90deg,#ff6b35,#ffd700,#34d399);transition:width .5s cubic-bezier(.34,1.56,.64,1);}
+.overall-pct{font-family:'Fredoka One',cursive;font-size:.78rem;color:#34d399;min-width:2.5rem;text-align:right;}
+.card.animal{border-color:rgba(126,232,255,.65) !important;box-shadow:0 0 0 1px rgba(56,189,248,.2),3px 3px 0 rgba(0,0,0,.5),0 0 14px rgba(56,189,248,.15) !important;}
+.card.animal:hover{box-shadow:0 0 0 2px rgba(126,232,255,.8),3px 3px 0 rgba(0,0,0,.5),0 0 20px rgba(126,232,255,.3) !important;}
+.card.animal .card-name{color:#7ee8ff;}
+
+/* ═══ START SCREEN ═══ */
+.start-screen{
+  display:none;
+  position:fixed;inset:0;z-index:1000;
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 45%,rgba(255,107,53,.18) 0%,rgba(26,10,46,0) 55%,rgba(10,4,20,.95) 100%),
+    rgba(10,4,20,.95);
+  align-items:center;justify-content:center;flex-direction:column;
+  animation:festFlicker 6s ease-in-out infinite;
+}
+.start-screen.active{display:flex;}
+@keyframes festFlicker{
+  0%,100%{background:radial-gradient(ellipse 70% 55% at 50% 45%,rgba(255,107,53,.18) 0%,rgba(26,10,46,0) 55%,rgba(10,4,20,.95) 100%),rgba(10,4,20,.95);}
+  33%{background:radial-gradient(ellipse 68% 53% at 51% 43%,rgba(255,200,50,.20) 0%,rgba(26,10,46,0) 55%,rgba(10,4,20,.92) 100%),rgba(10,4,20,.95);}
+  66%{background:radial-gradient(ellipse 72% 58% at 49% 47%,rgba(160,80,255,.16) 0%,rgba(26,10,46,0) 55%,rgba(10,4,20,.92) 100%),rgba(10,4,20,.95);}
+}
+
+/* modal card — same as sopa de letras */
+.modal-card{
+  width:min(480px,94vw);max-height:90dvh;overflow-y:auto;
+  background:linear-gradient(145deg,#2a0a4e 0%,#1a0835 60%,#0f0525 100%);
+  border-radius:16px;
+  box-shadow:0 0 0 3px #ff6b35,0 0 0 5px #ffd700,8px 8px 0 #0a0520,0 0 50px rgba(255,107,53,.22),inset 0 1px 0 rgba(255,200,100,.1);
+  padding:clamp(16px,3vw,26px) clamp(14px,3vw,24px) clamp(14px,2.5vw,20px);
+  position:relative;
+  animation:cardPop2 .3s cubic-bezier(.34,1.56,.64,1) both;
+}
+@keyframes cardPop2{from{transform:scale(.88) rotate(-1.5deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.modal-card::before{content:'🌟';position:absolute;top:8px;left:10px;font-size:18px;opacity:.65;pointer-events:none}
+.modal-card::after{content:'🎈';position:absolute;bottom:8px;right:10px;font-size:18px;opacity:.65;pointer-events:none}
+
+.modal-robot-row{display:flex;align-items:center;justify-content:center;gap:0;margin-bottom:14px;}
+.modal-robot{height:clamp(68px,14vw,92px);width:auto;flex-shrink:0;filter:drop-shadow(0 0 14px rgba(56,189,248,.8));animation:vbFloat 3s ease-in-out infinite;}
+.modal-robot-arm{transform-origin:65px 37px;animation:waveArm 1.6s ease-in-out infinite;}
+@keyframes waveArm{0%,100%{transform:rotate(0)}25%,75%{transform:rotate(-20deg)}}
+.modal-eyelid{transform-origin:40px 23px;animation:eyeBlink 5s ease-in-out infinite;}
+@keyframes eyeBlink{0%,88%,100%{transform:scaleY(0)}93%{transform:scaleY(1)}}
+
+.modal-bubble-box{
+  background:linear-gradient(135deg,rgba(40,10,60,.97),rgba(20,5,35,.97));
+  border:2px solid rgba(255,215,0,.5);
+  border-radius:16px;padding:10px 14px 10px 16px;
+  box-shadow:0 0 0 1px rgba(255,107,53,.2),4px 4px 0 rgba(0,0,0,.5);
+  font-family:'Fredoka One',cursive;
+  font-size:clamp(.78rem,2.3vw,.92rem);color:#FFD700;
+  max-width:210px;line-height:1.45;text-align:center;
+  position:relative;margin-left:10px;
+}
+.modal-bubble-box::after{content:"";position:absolute;left:-14px;top:50%;transform:translateY(-50%);border-top:9px solid transparent;border-bottom:9px solid transparent;border-right:14px solid rgba(255,215,0,.5);}
+.modal-bubble-box::before{content:"";position:absolute;left:-10px;top:50%;transform:translateY(-50%);border-top:7px solid transparent;border-bottom:7px solid transparent;border-right:11px solid rgba(26,8,40,.97);z-index:1;}
+
+.modal-title{
+  font-family:'Fredoka One',cursive;
+  font-size:clamp(1.2rem,4vw,1.6rem);
+  background:linear-gradient(90deg,#ff6b35,#ffd700,#7ee8ff,#ff6b35);
+  background-size:300% auto;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:titleShimmer 4s linear infinite;
+  text-align:center;margin-bottom:clamp(4px,1vw,8px);
+  border-bottom:2px solid rgba(255,107,53,.35);padding-bottom:8px;
+}
+.modal-sub{color:rgba(255,184,144,.9);font-size:clamp(.78rem,2vw,.9rem);text-align:center;margin-bottom:10px;font-weight:700;}
+
+/* level buttons — matching sopa de letras exactly */
+.level-bar{display:flex;gap:8px;justify-content:center;margin:0 0 5px;flex-wrap:wrap;}
+.lvl-btn{
+  font-family:'Fredoka One',cursive;font-size:.88rem;font-weight:900;
+  padding:.38rem .95rem;border-radius:20px;border:2px solid transparent;
+  cursor:pointer;transition:all .18s;background:rgba(255,107,53,.06);
+}
+.lvl-btn.easy{border-color:#4ecb71;color:#4ecb71;}
+.lvl-btn.easy.active{background:#4ecb71;color:#0f0525;box-shadow:0 0 12px rgba(78,203,113,.45);}
+.lvl-btn.medium{border-color:#ff9f43;color:#ff9f43;}
+.lvl-btn.medium.active{background:#ff9f43;color:#0f0525;box-shadow:0 0 12px rgba(255,159,67,.45);}
+.lvl-btn.hard{border-color:#ff6b35;color:#ff6b35;}
+.lvl-btn.hard.active{background:#ff6b35;color:#fff8e0;box-shadow:0 0 12px rgba(255,107,53,.5);}
+.lvl-desc{font-size:11px;color:#ffb890;text-align:center;margin-bottom:10px;font-style:italic;min-height:14px;}
+
+.btn{
+  font-family:'Fredoka One',cursive;
+  border:2.5px solid #ff6b35;
+  background:linear-gradient(180deg,#3a0868,#25044a);
+  color:#ffd700;border-radius:10px;
+  padding:clamp(7px,1.5vw,10px) clamp(12px,2.5vw,18px);
+  font-weight:900;font-size:clamp(.82rem,1.9vw,.95rem);
+  cursor:pointer;
+  box-shadow:4px 4px 0 #0a0520,inset 0 1px 0 rgba(255,180,80,.1);
+  transition:transform .08s,box-shadow .08s,background .12s;
+}
+.btn:hover{background:linear-gradient(180deg,#4e0e80,#32065e);transform:translate(-1px,-1px);box-shadow:5px 5px 0 #0a0520;}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #0a0520;}
+.btn.primary{background:linear-gradient(180deg,#ff6b35,#e04010);color:#fff8e0;border-color:#ffd700;box-shadow:4px 4px 0 #0a0520,inset 0 1px 0 rgba(255,220,100,.2);}
+.btn.primary:hover{background:linear-gradient(180deg,#ff8050,#e85020);}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px;}
+.tiny{margin-top:8px;font-size:11px;color:#ffb890;opacity:.8;font-style:italic;text-align:center;}
+
+.floater{position:fixed;font-size:2.2rem;opacity:.4;pointer-events:none;animation:floatAcross linear infinite;z-index:0;}
+@keyframes floatAcross{from{transform:translateX(-180px)}to{transform:translateX(calc(100vw + 180px))}}
+
+/* ── HEADER ── */
+header{
+  background:linear-gradient(160deg,rgba(26,8,40,.94),rgba(14,5,32,.96));
+  backdrop-filter:blur(14px);border-bottom:2px solid rgba(255,107,53,.35);
+  padding:.6rem 1rem .5rem;text-align:center;
+  position:sticky;top:0;z-index:200;
+  box-shadow:0 4px 32px rgba(0,0,0,.5),0 0 0 1px rgba(255,215,0,.12);
+}
+header h1{
+  font-family:'Fredoka One',cursive;font-size:clamp(1.15rem,3.8vw,1.85rem);
+  background:linear-gradient(90deg,#ff6b35,#ffd700,#7ee8ff,#ff6b35);
+  background-size:300% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:titleShimmer 4s linear infinite;
+  display:flex;align-items:center;justify-content:center;gap:.4rem;
+}
+@keyframes titleShimmer{0%{background-position:0% center}100%{background-position:300% center}}
+header p{font-size:clamp(.7rem,1.9vw,.88rem);color:rgba(255,215,0,.8);font-weight:800;margin-top:.18rem;letter-spacing:.5px;}
+
+@keyframes vbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.score-bar{
+  display:flex;justify-content:center;align-items:center;gap:1.1rem;
+  background:rgba(255,215,0,.08);border-radius:50px;padding:.32rem 1.3rem;
+  margin:.4rem auto 0;width:fit-content;
+  font-family:'Fredoka One',cursive;font-size:.95rem;color:rgba(255,255,255,.7);
+  border:1.5px solid rgba(255,215,0,.32);
+}
+.score-num{font-size:1.1rem;color:#34d399;}
+.score-err{color:#ff6b6b;}
+
+/* ── MAIN ── */
+main{display:flex;flex-direction:column;align-items:center;gap:.8rem;padding:.8rem .5rem 8rem;position:relative;z-index:1;}
+
+/* ── GRID ── */
+.continents-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem;width:100%;max-width:840px;padding:0 .25rem;}
+@media(max-width:600px){
+  .continents-grid{grid-template-columns:repeat(2,1fr);gap:.45rem;}
+  .cont-zone{min-height:120px;padding:.4rem .35rem .45rem;}
+  .cz-title{font-size:.78rem;}
+  .cz-globe{font-size:1.2rem;}
+  .card-flag{font-size:1.4rem !important;}
+  .card-outfit{font-size:1.1rem !important;}
+  .card-name{font-size:.62rem !important;}
+  .card-hint{font-size:.5rem !important;}
+  .bank{gap:.38rem;padding:.55rem .35rem;}
+  .overall-bar-wrap{padding:.28rem .7rem;}
+  .overall-label{font-size:.7rem;}
+  .fact-toast{font-size:.75rem;padding:.55rem .85rem;}
+  header h1{font-size:clamp(1rem,3.5vw,1.5rem);}
+  header p{font-size:.65rem;}
+}
+@media(max-width:380px){
+  .continents-grid{gap:.32rem;}
+  .cont-zone{min-height:105px;padding:.32rem .28rem .38rem;}
+  .card{padding:.38rem .3rem .32rem;}
+  .card-flag{font-size:1.2rem !important;}
+  .bank{gap:.28rem;}
+  .cz-title{font-size:.7rem;}
+  .bank-label{font-size:.68rem;}
+}
+@media(max-height:600px) and (orientation:landscape){
+  .continents-grid{grid-template-columns:repeat(3,1fr);gap:.4rem;}
+  .cont-zone{min-height:100px;}
+  main{gap:.5rem;padding:.5rem .4rem 5rem;}
+  .bank{padding:.5rem .4rem;}
+  header{padding:.35rem .7rem .3rem;}
+}
+
+/* ── ZONE ── */
+.cont-zone{
+  border-radius:20px;border:2px solid;padding:.55rem .55rem .65rem;
+  display:flex;flex-direction:column;align-items:center;gap:.35rem;
+  min-height:155px;transition:box-shadow .25s,transform .2s;
+  position:relative;overflow:hidden;
+}
+.cz-europa   {background:linear-gradient(145deg,rgba(29,78,216,.22),rgba(30,58,138,.16));border-color:rgba(96,165,250,.55);}
+.cz-africa   {background:linear-gradient(145deg,rgba(146,64,14,.25),rgba(120,53,15,.16));border-color:rgba(251,191,36,.55);}
+.cz-asia     {background:linear-gradient(145deg,rgba(190,24,93,.20),rgba(112,26,117,.16));border-color:rgba(244,114,182,.55);}
+.cz-america {background:linear-gradient(145deg,rgba(21,128,61,.22),rgba(5,46,22,.16));border-color:rgba(74,222,128,.55);}
+.cz-oceania  {background:linear-gradient(145deg,rgba(8,145,178,.22),rgba(7,89,133,.16));border-color:rgba(34,211,238,.55);}
+.cz-antartica{background:linear-gradient(145deg,rgba(148,163,184,.18),rgba(100,116,139,.12));border-color:rgba(226,232,240,.55);}
+
+.cont-zone.drag-over{transform:scale(1.03);box-shadow:0 0 0 3px #FFD700,0 0 28px rgba(255,215,0,.5);}
+.cont-zone.correct-flash{animation:correctFlash .55s ease;}
+.cont-zone.wrong-flash{animation:wrongFlash .55s ease;}
+@keyframes correctFlash{0%,100%{filter:none}45%{filter:brightness(1.45) saturate(1.6)}}
+@keyframes wrongFlash{0%,100%{filter:none}45%{filter:hue-rotate(170deg) brightness(.8)}}
+
+.cz-header{display:flex;align-items:center;gap:.38rem;width:100%;}
+.cz-globe{font-size:1.4rem;line-height:1;}
+.cz-title{font-family:'Fredoka One',cursive;font-size:clamp(.8rem,2.4vw,1rem);}
+.cz-europa    .cz-title{color:#93c5fd;}
+.cz-africa    .cz-title{color:#fcd34d;}
+.cz-asia      .cz-title{color:#f9a8d4;}
+.cz-america  .cz-title{color:#86efac;}
+.cz-oceania   .cz-title{color:#67e8f9;}
+.cz-antartica .cz-title{color:#e2e8f0;}
+.cz-count{margin-left:auto;font-size:.68rem;font-weight:900;color:rgba(255,215,0,.5);}
+
+.hz-progress{width:100%;height:5px;background:rgba(255,255,255,.08);border-radius:50px;overflow:hidden;margin-top:.06rem;}
+.hz-progress-fill{height:100%;width:0%;border-radius:50px;transition:width .5s cubic-bezier(.34,1.56,.64,1);}
+.cz-europa    .hz-progress-fill{background:linear-gradient(90deg,#3b82f6,#93c5fd);}
+.cz-africa    .hz-progress-fill{background:linear-gradient(90deg,#f59e0b,#fcd34d);}
+.cz-asia      .hz-progress-fill{background:linear-gradient(90deg,#ec4899,#f9a8d4);}
+.cz-america  .hz-progress-fill{background:linear-gradient(90deg,#22c55e,#86efac);}
+.cz-oceania   .hz-progress-fill{background:linear-gradient(90deg,#06b6d4,#67e8f9);}
+.cz-antartica .hz-progress-fill{background:linear-gradient(90deg,#94a3b8,#e2e8f0);}
+
+.hz-cards{
+  display:flex;flex-wrap:wrap;gap:.28rem;justify-content:center;
+  width:100%;min-height:55px;padding:.28rem;
+  border-radius:12px;border:2px dashed rgba(255,215,0,.16);
+  background:rgba(255,255,255,.04);transition:background .2s;
+}
+.cont-zone.drag-over .hz-cards{background:rgba(255,255,255,.10);border-color:rgba(255,215,0,.45);}
+
+/* ── PLACED CARD ── */
+.placed-card{
+  background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.06));
+  border:1.5px solid rgba(255,215,0,.5);border-radius:10px;
+  padding:.22rem .32rem;display:flex;flex-direction:column;align-items:center;gap:.06rem;
+  box-shadow:0 0 8px rgba(255,215,0,.14),2px 2px 0 rgba(0,0,0,.4);
+  font-size:.6rem;font-weight:900;color:#ffd700;
+  min-width:48px;max-width:66px;text-align:center;
+  animation:cardPop .4s cubic-bezier(.34,1.56,.64,1) both;line-height:1.2;
+}
+@keyframes cardPop{from{transform:scale(0) rotate(-10deg);opacity:0}to{transform:none;opacity:1}}
+.placed-card .pc-main{font-size:1.3rem;line-height:1;}
+.placed-card .pc-name{font-size:.55rem;opacity:.85;}
+
+/* ── BANK ── */
+.bank-wrap{width:100%;max-width:840px;padding:0 .25rem;}
+.bank-label{
+  text-align:center;font-size:.76rem;font-weight:900;
+  color:rgba(255,215,0,.65);letter-spacing:.8px;text-transform:uppercase;
+  margin-bottom:.4rem;font-family:'Fredoka One',cursive;
+}
+.bank{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;
+  padding:.75rem .5rem;
+  background:linear-gradient(160deg,rgba(26,8,40,.78),rgba(14,5,32,.78));
+  border-radius:22px;border:2px solid rgba(255,107,53,.28);
+  box-shadow:0 0 0 1px rgba(255,215,0,.09),inset 0 1px 0 rgba(255,255,255,.05);
+  backdrop-filter:blur(8px);min-height:60px;
+  -webkit-overflow-scrolling:touch;
+}
+
+/* ── DRAGGABLE CARD ── */
+.card{
+  background:linear-gradient(145deg,#2a0a4e,#1a0835);
+  border:2.5px solid rgba(255,215,0,.55);border-radius:14px;
+  padding:.5rem .55rem .42rem;
+  display:flex;flex-direction:column;align-items:center;gap:.18rem;
+  cursor:grab;
+  box-shadow:0 0 0 1px rgba(255,107,53,.2),3px 3px 0 rgba(0,0,0,.5),0 0 14px rgba(255,107,53,.1);
+  transition:transform .15s,opacity .2s,box-shadow .2s;
+  min-width:clamp(58px,18vw,82px);max-width:clamp(72px,22vw,92px);touch-action:none;text-align:center;
+}
+.card:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 0 0 2px rgba(255,215,0,.7),3px 3px 0 rgba(0,0,0,.5),0 0 20px rgba(255,215,0,.28);}
+.card:active{cursor:grabbing;}
+.card.ghost{
+  position:fixed;pointer-events:none;z-index:500;
+  transform:rotate(5deg) scale(1.12);
+  box-shadow:0 0 0 2px #FFD700,5px 7px 0 rgba(0,0,0,.5),0 0 28px rgba(255,215,0,.4);
+  opacity:.96;
+}
+.card.wrong-shake{animation:wrongShake .5s ease;}
+@keyframes wrongShake{0%,100%{transform:none}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-8px)}80%{transform:translateX(6px)}}
+/* país */
+.card-flag  {font-size:1.6rem;line-height:1;pointer-events:none;}
+.card-outfit{font-size:1.3rem;line-height:1;pointer-events:none;}
+.card-name  {font-size:clamp(.68rem,2.1vw,.8rem);font-weight:900;color:#ffd700;pointer-events:none;line-height:1.2;}
+.card-hint  {font-size:.56rem;font-weight:700;color:rgba(255,255,255,.4);pointer-events:none;line-height:1.1;}
+/* animal (antártida) */
+.card.animal .card-flag{font-size:2rem;}
+.card.animal .card-outfit{font-size:.9rem;color:rgba(255,255,255,.45);}
+
+/* ── ROBOT ── */
+.robot-wrap{position:fixed;bottom:1rem;right:.8rem;z-index:300;display:flex;flex-direction:column;align-items:center;gap:0;}
+.bubble{
+  background:linear-gradient(135deg,rgba(40,10,60,.97),rgba(20,5,35,.97));
+  border:2px solid rgba(255,215,0,.5);border-radius:18px;padding:9px 12px 8px;
+  box-shadow:0 0 0 1px rgba(255,107,53,.22),4px 4px 0 rgba(0,0,0,.5),0 0 16px rgba(255,107,53,.18);
+  font-family:'Fredoka One',cursive;font-size:clamp(.7rem,1.9vw,.86rem);color:#FFD700;
+  max-width:172px;min-width:118px;text-align:center;pointer-events:none;
+  position:relative;opacity:0;transform:translateY(8px) scale(.88);
+  transition:opacity .38s,transform .38s cubic-bezier(.34,1.56,.64,1);margin-bottom:6px;
+}
+.bubble::after{content:"";position:absolute;bottom:-13px;left:50%;transform:translateX(-50%);border-left:8px solid transparent;border-right:8px solid transparent;border-top:13px solid rgba(255,215,0,.5);}
+.bubble::before{content:"";position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);border-left:6px solid transparent;border-right:6px solid transparent;border-top:10px solid rgba(26,8,40,.97);z-index:1;}
+.bubble.show{opacity:1;transform:translateY(0) scale(1);}
+#robot-svg{width:clamp(62px,10vw,96px);cursor:pointer;flex-shrink:0;animation:vbFloat 3s ease-in-out infinite;filter:drop-shadow(0 0 12px rgba(255,110,180,.6)) drop-shadow(0 0 5px rgba(56,189,248,.3));}
+#robot-svg.bounce{animation:robotPop .65s cubic-bezier(.34,1.56,.64,1),vbFloat 3s ease-in-out .65s infinite;}
+.vb-eyelid{transform-origin:40px 23px;animation:vbBlink 5s ease-in-out infinite;}
+#vb-arm{transform-origin:65px 37px;animation:waveVB 1.5s ease-in-out infinite;}
+@keyframes vbBlink{0%,90%,100%{transform:scaleY(0)}95%{transform:scaleY(1)}}
+@keyframes waveVB{0%,100%{transform:rotate(0)}25%,75%{transform:rotate(-18deg)}}
+@keyframes robotPop{0%,100%{transform:translateY(0)}30%{transform:translateY(-18px) rotate(-6deg)}70%{transform:translateY(-8px) rotate(5deg)}}
+
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:900;}
+
+/* ── WIN ── */
+#win-overlay{display:none;position:fixed;inset:0;background:rgba(5,0,18,.85);z-index:800;justify-content:center;align-items:center;}
+#win-overlay.show{display:flex;}
+.win-card{
+  background:linear-gradient(155deg,#1a0828,#0e0520);
+  border-radius:28px;padding:clamp(1.2rem,4vw,2rem) clamp(1rem,3.5vw,1.5rem);text-align:center;max-width:440px;width:94%;max-height:90dvh;overflow-y:auto;
+  animation:popIn .6s cubic-bezier(.34,1.56,.64,1) both;
+  box-shadow:0 0 0 2.5px #ff6b35,0 0 0 5px #ffd700,0 24px 80px rgba(0,0,0,.6),0 0 60px rgba(255,107,53,.22);
+}
+@keyframes popIn{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.win-stars{font-size:2.5rem;letter-spacing:.4rem;margin-bottom:.3rem;}
+.win-title{
+  font-family:'Fredoka One',cursive;font-size:2.1rem;
+  background:linear-gradient(90deg,#ff6b35,#ffd700,#7ee8ff);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin:.2rem 0;
+}
+.win-sub{font-size:.88rem;font-weight:800;color:rgba(255,255,255,.62);margin-bottom:.8rem;}
+.win-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.4rem;margin:.7rem 0;}
+.win-pill{border-radius:12px;padding:.45rem .5rem;font-family:'Fredoka One',cursive;font-size:.78rem;}
+.win-pill.cz-europa   {background:rgba(59,130,246,.2);color:#93c5fd;border:1px solid rgba(59,130,246,.35);}
+.win-pill.cz-africa   {background:rgba(245,158,11,.2);color:#fcd34d;border:1px solid rgba(245,158,11,.35);}
+.win-pill.cz-asia     {background:rgba(236,72,153,.2);color:#f9a8d4;border:1px solid rgba(236,72,153,.35);}
+.win-pill.cz-america {background:rgba(34,197,94,.2);color:#86efac;border:1px solid rgba(34,197,94,.35);}
+.win-pill.cz-oceania  {background:rgba(6,182,212,.2);color:#67e8f9;border:1px solid rgba(6,182,212,.35);}
+.win-pill.cz-antartica{background:rgba(148,163,184,.2);color:#e2e8f0;border:1px solid rgba(148,163,184,.35);}
+.btn-replay{
+  margin-top:.7rem;background:linear-gradient(135deg,#ff6b35,#ffd700);
+  color:#0f0525;border:none;border-radius:50px;padding:.82rem 2.3rem;
+  font-family:'Fredoka One',cursive;font-size:1.12rem;cursor:pointer;
+  box-shadow:0 6px 24px rgba(255,107,53,.45),0 0 0 2px rgba(255,215,0,.28);
+  transition:transform .2s,box-shadow .2s;
+}
+.btn-replay:hover{transform:translateY(-3px);box-shadow:0 10px 32px rgba(255,107,53,.55),0 0 0 2px rgba(255,215,0,.5);}
+.signature{width:100%;text-align:center;font-size:.66rem;color:rgba(255,255,255,.22);font-weight:700;padding-top:.2rem;letter-spacing:.5px;}
+
+@media(max-width:480px){
+  .cont-zone{min-height:130px;padding:.4rem .36rem .48rem;}
+  .card{min-width:60px;padding:.4rem .36rem;}
+  .card-flag{font-size:1.35rem;} .card-outfit{font-size:1.1rem;} .card-name{font-size:.62rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ ECRÃ INICIAL ═══ -->
+<div id="startScreen" class="start-screen active">
+  <div class="modal-card">
+    <div class="modal-robot-row">
+      <svg class="modal-robot" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e5f2ff"/><stop offset="100%" stop-color="#bfdbfe"/></linearGradient>
+          <linearGradient id="svg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient>
+        </defs>
+        <circle cx="40" cy="40" r="34" fill="rgba(147,197,253,0.28)"/>
+        <rect x="18" y="30" width="44" height="32" rx="14" fill="url(#sbg)"/>
+        <circle cx="40" cy="46" r="7" fill="#9ca3af"/>
+        <rect x="22" y="10" width="36" height="26" rx="13" fill="url(#sbg)"/>
+        <rect x="26" y="15" width="28" height="16" rx="8" fill="url(#svg2)"/>
+        <rect class="modal-eyelid" x="26" y="15" width="28" height="16" rx="8" fill="#e5f2ff" opacity="0.9"/>
+        <circle cx="33" cy="23" r="2.5" fill="#0f172a"/><circle cx="47" cy="23" r="2.5" fill="#0f172a"/>
+        <circle cx="34.2" cy="21.5" r="1" fill="white" opacity="0.8"/><circle cx="48.2" cy="21.5" r="1" fill="white" opacity="0.8"/>
+        <line x1="40" y1="10" x2="40" y2="4" stroke="#38bdf8" stroke-width="2"/><circle cx="40" cy="3" r="2.5" fill="#38bdf8"/>
+        <rect x="12" y="34" width="6" height="20" rx="3" fill="#e5e7eb"/>
+        <rect class="modal-robot-arm" x="62" y="34" width="6" height="20" rx="3" fill="#e5e7eb"/>
+        <rect x="22" y="58" width="12" height="8" rx="3" fill="#1f2937"/><rect x="46" y="58" width="12" height="8" rx="3" fill="#1f2937"/>
+      </svg>
+      <div class="modal-bubble-box">Olá! Arrasta cada criança para o seu continente! 🌍🎈</div>
+    </div>
+    <div class="modal-title">🌍 Crianças do Mundo<br><span style="font-size:.75em">Dia da Criança</span></div>
+    <div class="modal-sub">Escolhe o nível de dificuldade!</div>
+    <div class="level-bar">
+      <button class="lvl-btn easy active" onclick="selectLevel('easy')">⭐ Fácil</button>
+      <button class="lvl-btn medium" onclick="selectLevel('medium')">⭐⭐ Médio</button>
+      <button class="lvl-btn hard" onclick="selectLevel('hard')">⭐⭐⭐ Difícil</button>
+    </div>
+    <p class="lvl-desc" id="startLvlDesc">4 continentes · 12 cartões — perfeito para começar!</p>
+    <div class="row">
+      <button class="btn primary" onclick="startLevel(selectedLevel)">▶ Começar a jogar!</button>
+    </div>
+    <p class="tiny">PC: clica e arrasta · Tablet/telemóvel: toca e arrasta</p>
+    <p class="signature">© Professora Vanda Várzea</p>
+  </div>
+</div>
+
+<canvas id="confetti"></canvas>
+<div class="floater" style="top:6%;animation-duration:40s;animation-delay:-5s">🌍</div>
+<div class="floater" style="top:22%;font-size:2rem;animation-duration:46s;animation-delay:-20s">🎈</div>
+<div class="floater" style="top:9%;font-size:2.6rem;animation-duration:58s;animation-delay:-32s">🎉</div>
+<div class="floater" style="top:38%;font-size:1.9rem;animation-duration:43s;animation-delay:-14s">🌎</div>
+<div class="floater" style="top:58%;font-size:1.7rem;animation-duration:50s;animation-delay:-24s">❄️</div>
+<div class="floater" style="top:72%;font-size:2rem;animation-duration:54s;animation-delay:-37s">✨</div>
+<div class="floater" style="top:16%;font-size:1.5rem;animation-duration:63s;animation-delay:-9s">🎊</div>
+
+<header>
+  <h1>VanBerto's — Crianças do Mundo</h1>
+  <p>🌍 Dia da Criança · Arrasta cada criança para o seu continente! 🎈</p>
+  <div style="display:flex;align-items:center;justify-content:center;gap:.6rem;margin-top:.25rem;">
+    <span id="level-badge" style="font-family:'Fredoka One',cursive;font-size:.72rem;padding:.16rem .65rem;border-radius:20px;background:rgba(255,107,53,.12);border:1.5px solid rgba(255,107,53,.35);color:#ff9f7a;">🔥 Difícil</span>
+    <button onclick="goToLevelScreen()" style="font-family:'Fredoka One',cursive;font-size:.7rem;padding:.16rem .65rem;border-radius:20px;background:rgba(255,215,0,.06);border:1.5px solid rgba(255,215,0,.25);color:rgba(255,215,0,.65);cursor:pointer;">🏠 Menu</button>
+  </div>
+  <div class="score-bar">
+    <span>✅ <span class="score-num" id="score-ok">0</span>/<span id="score-total">36</span></span>
+    <span>❌ <span class="score-num score-err" id="score-err">0</span></span>
+  </div>
+</header>
+
+<main>
+  <div class="overall-bar-wrap">
+    <span class="overall-label">🌍 Progresso</span>
+    <div class="overall-track"><div class="overall-fill" id="overall-fill"></div></div>
+    <span class="overall-pct" id="overall-pct">0%</span>
+  </div>
+
+  <div class="continents-grid">
+    <div class="cont-zone cz-europa" id="zone-europa" data-cont="europa">
+      <div class="cz-header"><span class="cz-globe">🌍</span><span class="cz-title">Europa</span><span class="cz-count" id="cnt-europa">0/6</span></div>
+      <div class="hz-progress"><div class="hz-progress-fill" id="prog-europa"></div></div>
+      <div class="hz-cards" id="cards-europa"></div>
+    </div>
+    <div class="cont-zone cz-africa" id="zone-africa" data-cont="africa">
+      <div class="cz-header"><span class="cz-globe">🌍</span><span class="cz-title">África</span><span class="cz-count" id="cnt-africa">0/6</span></div>
+      <div class="hz-progress"><div class="hz-progress-fill" id="prog-africa"></div></div>
+      <div class="hz-cards" id="cards-africa"></div>
+    </div>
+    <div class="cont-zone cz-asia" id="zone-asia" data-cont="asia">
+      <div class="cz-header"><span class="cz-globe">🌏</span><span class="cz-title">Ásia</span><span class="cz-count" id="cnt-asia">0/8</span></div>
+      <div class="hz-progress"><div class="hz-progress-fill" id="prog-asia"></div></div>
+      <div class="hz-cards" id="cards-asia"></div>
+    </div>
+    <div class="cont-zone cz-america" id="zone-america" data-cont="america">
+      <div class="cz-header"><span class="cz-globe">🌎</span><span class="cz-title">América</span><span class="cz-count" id="cnt-america">0/6</span></div>
+      <div class="hz-progress"><div class="hz-progress-fill" id="prog-america"></div></div>
+      <div class="hz-cards" id="cards-america"></div>
+    </div>
+    <div class="cont-zone cz-oceania" id="zone-oceania" data-cont="oceania">
+      <div class="cz-header"><span class="cz-globe">🌏</span><span class="cz-title">Oceania</span><span class="cz-count" id="cnt-oceania">0/4</span></div>
+      <div class="hz-progress"><div class="hz-progress-fill" id="prog-oceania"></div></div>
+      <div class="hz-cards" id="cards-oceania"></div>
+    </div>
+    <div class="cont-zone cz-antartica" id="zone-antartica" data-cont="antartica">
+      <div class="cz-header"><span class="cz-globe">❄️</span><span class="cz-title">Antártida</span><span class="cz-count" id="cnt-antartica">0/6</span></div>
+      <div class="hz-progress"><div class="hz-progress-fill" id="prog-antartica"></div></div>
+      <div class="hz-cards" id="cards-antartica"></div>
+    </div>
+  </div>
+
+  <div class="bank-wrap">
+    <div class="bank-label">✈️ Arrasta cada criança (ou animal!) para o seu continente ↑</div>
+    <div class="bank" id="bank"></div>
+  </div>
+  <p class="signature">© Professora Vanda Várzea</p>
+</main>
+
+<!-- Fact Toast -->
+<div class="fact-toast" id="fact-toast"></div>
+
+<!-- Robot -->
+<div class="robot-wrap">
+  <div class="bubble" id="bubble">Olá! 😊</div>
+  <svg id="robot-svg" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e5f2ff"/><stop offset="100%" stop-color="#bfdbfe"/></linearGradient>
+      <linearGradient id="visorGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient>
+    </defs>
+    <circle cx="40" cy="40" r="34" fill="rgba(56,189,248,0.25)"/>
+    <rect x="18" y="30" width="44" height="32" rx="14" fill="url(#bodyGrad)"/>
+    <circle cx="40" cy="46" r="7" fill="#9ca3af"/>
+    <rect x="22" y="10" width="36" height="26" rx="13" fill="url(#bodyGrad)"/>
+    <rect x="26" y="15" width="28" height="16" rx="8" fill="url(#visorGrad)"/>
+    <rect class="vb-eyelid" x="26" y="15" width="28" height="16" rx="8" fill="#e5f2ff" opacity="0.9"/>
+    <circle cx="33" cy="23" r="2.5" fill="#0f172a"/><circle cx="47" cy="23" r="2.5" fill="#0f172a"/>
+    <circle cx="34.2" cy="21.5" r="1" fill="white" opacity="0.8"/><circle cx="48.2" cy="21.5" r="1" fill="white" opacity="0.8"/>
+    <line x1="40" y1="10" x2="40" y2="4" stroke="#38bdf8" stroke-width="2"/><circle cx="40" cy="3" r="2.5" fill="#38bdf8"/>
+    <rect x="12" y="34" width="6" height="20" rx="3" fill="#e5e7eb"/>
+    <rect id="vb-arm" x="62" y="34" width="6" height="20" rx="3" fill="#e5e7eb"/>
+    <rect x="22" y="58" width="12" height="8" rx="3" fill="#1f2937"/><rect x="46" y="58" width="12" height="8" rx="3" fill="#1f2937"/>
+  </svg>
+</div>
+
+<!-- Win -->
+<div id="win-overlay">
+  <div class="win-card">
+    <div class="win-stars" id="win-stars">⭐⭐⭐</div>
+    <div class="win-title">Parabéns! 🌍</div>
+    <div class="win-sub" id="win-sub">Conheces as crianças do mundo!</div>
+    <div class="win-grid" id="win-grid"></div>
+    <button class="btn-replay" id="btn-replay">Jogar outra vez! 🔄</button>
+    <button onclick="goToLevelScreen()" style="margin-top:.5rem;background:transparent;border:1.5px solid rgba(255,215,0,.4);border-radius:50px;padding:.55rem 1.6rem;font-family:'Fredoka One',cursive;font-size:.88rem;color:rgba(255,215,0,.8);cursor:pointer;">🏠 Menu</button>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+const LEVELS = {
+  easy: {
+    conts: ['europa','africa','america','oceania'],
+    ids: ['portugal','alemanha','grecia',
+          'nigeria','egipto','kenya',
+          'brasil','eua','mexico',
+          'australia','nz','fiji'],
+  },
+  medium: {
+    conts: ['europa','africa','asia','america','oceania','antartica'],
+    ids: ['portugal','alemanha','grecia','russia',
+          'nigeria','egipto','kenya','marrocos',
+          'china','japao','india','tailandia',
+          'brasil','eua','mexico','peru',
+          'australia','nz','fiji','papua',
+          'pinguim','foca','baleia','albatroz'],
+  },
+  hard: {
+    conts: ['europa','africa','asia','america','oceania','antartica'],
+    ids: null,
+  },
+};
+
+const CONT_MAX={europa:6,africa:6,asia:8,america:6,oceania:4,antartica:6};
+
+const ALL_CARDS=[
+  /* ── EUROPA (4) ── */
+  {id:'portugal', cont:'europa',  flag:'🇵🇹', outfit:'🐓', hint:'Galo de Barcelos', name:'Portugal',  frase:'O Galo de Barcelos é o símbolo mais famoso de Portugal!', animal:false},
+  {id:'alemanha', cont:'europa',  flag:'🇩🇪', outfit:'🥨', hint:'Pretzel típico',    name:'Alemanha',  frase:'A Alemanha é famosa pela engenharia, pelos pretzels e pela Floresta Negra!', animal:false},
+  {id:'grecia',   cont:'europa',  flag:'🇬🇷', outfit:'🏛️', hint:'Templo grego',     name:'Grécia',    frase:'A Grécia inventou os Jogos Olímpicos há mais de 2700 anos!', animal:false},
+  {id:'russia',   cont:'europa',  flag:'🇷🇺', outfit:'🪆', hint:'Matrioska',        name:'Rússia',    frase:'A Rússia é tão grande que ocupa dois continentes — Europa e Ásia!', animal:false},
+
+  /* ── ÁFRICA (4) ── */
+  {id:'nigeria',  cont:'africa',  flag:'🇳🇬', outfit:'🥁', hint:'Tambor africano',  name:'Nigéria',   frase:'A Nigéria tem a música afrobeat que toda a gente dança!', animal:false},
+  {id:'egipto',   cont:'africa',  flag:'🇪🇬', outfit:'🐪', hint:'Camelo do deserto',name:'Egito',     frase:'O Egito tem as pirâmides — construídas há 4500 anos!', animal:false},
+  {id:'kenya',    cont:'africa',  flag:'🇰🇪', outfit:'🦒', hint:'Girafa da savana',  name:'Quénia',    frase:'No Quénia vivem leões, zebras e as girafas mais altas do mundo!', animal:false},
+  {id:'marrocos', cont:'africa',  flag:'🇲🇦', outfit:'🕌', hint:'Mesquita islâmica', name:'Marrocos',  frase:'Marrocos fica mesmo ao lado de Portugal — separados pelo mar!', animal:false},
+
+  /* ── ÁSIA (6) ── */
+  {id:'china',    cont:'asia',    flag:'🇨🇳', outfit:'🥢', hint:'Pauzinhos',        name:'China',     frase:'A China tem a Grande Muralha e a maior população do mundo!', animal:false},
+  {id:'japao',    cont:'asia',    flag:'🇯🇵', outfit:'🎎', hint:'Bonecas Daruma',    name:'Japão',     frase:'O Japão é famoso pelo sushi, samurais e tecnologia incrível!', animal:false},
+  {id:'india',    cont:'asia',    flag:'🇮🇳', outfit:'🐘', hint:'Elefante sagrado',  name:'Índia',     frase:'Na Índia os elefantes são animais sagrados e muito respeitados!', animal:false},
+  {id:'tailandia',cont:'asia',    flag:'🇹🇭', outfit:'🏯', hint:'Templo budista',    name:'Tailândia', frase:'A Tailândia tem templos dourados incríveis e elefantes sagrados!', animal:false},
+  {id:'arabia',   cont:'asia',    flag:'🇸🇦', outfit:'🕋', hint:'Kaaba da Meca',          name:'Arábia',    frase:'A Arábia Saudita tem a Meca, a cidade mais sagrada do Islão!', animal:false},
+  {id:'emirados', cont:'asia',    flag:'🇦🇪', outfit:'🦅', hint:'Falcão nacional',   name:'Emirados',  frase:'Os Emirados têm o edifício mais alto do mundo: o Burj Khalifa!', animal:false},
+
+  /* ── AMÉRICAS (4) ── */
+  {id:'brasil',   cont:'america',flag:'🇧🇷', outfit:'🦜', hint:'Papagaio amazónico',name:'Brasil',    frase:'O Brasil tem a maior floresta tropical do mundo — a Amazónia!', animal:false},
+  {id:'eua',      cont:'america',flag:'🇺🇸', outfit:'🏈', hint:'Futebol americano', name:'EUA',       frase:'Os EUA têm a Estátua da Liberdade em Nova Iorque e são famosos pelo cinema de Hollywood!', animal:false},
+  {id:'mexico',   cont:'america',flag:'🇲🇽', outfit:'🌵', hint:'Cacto do deserto',  name:'México',    frase:'O México tem pirâmides maias e o mariachi mais alegre do mundo!', animal:false},
+  {id:'peru',     cont:'america',flag:'🇵🇪', outfit:'🦙', hint:'Lama andina',       name:'Peru',      frase:'O Peru tem Machu Picchu — uma cidade escondida nas montanhas!', animal:false},
+
+  /* ── OCEANIA (4) ── */
+  {id:'australia',cont:'oceania', flag:'🇦🇺', outfit:'🪃', hint:'Bumerangue',        name:'Austrália', frase:'A Austrália tem cangurus, coalas e a Grande Barreira de Coral!', animal:false},
+  {id:'nz',       cont:'oceania', flag:'🇳🇿', outfit:'🌿', hint:'Feto prateado',     name:'Nova Zelândia',frase:'A Nova Zelândia é famosa pelo Haka e pelos All Blacks!', animal:false},
+  {id:'fiji',     cont:'oceania', flag:'🇫🇯', outfit:'🌺', hint:'Flor tropical',     name:'Fiji',      frase:'Fiji é um arquipélago de 330 ilhas no oceano Pacífico — a maioria desabitada!', animal:false},
+  {id:'papua',    cont:'oceania', flag:'🇵🇬', outfit:'🪶', hint:'Penas rituais',    name:'Papua-Nova Guiné',     frase:'Papua tem mais de 800 línguas diferentes — o mais diverso do mundo!', animal:false},
+
+  /* ── ANTÁRTIDA — ANIMAIS (4) ── */
+  {id:'pinguim',  cont:'antartica',flag:'🐧', outfit:'❄️', hint:'Vive na Antártida!',name:'Pinguim',   frase:'Os pinguins-imperadores são os maiores pinguins do mundo e vivem só na Antártida!', animal:true},
+  {id:'foca',     cont:'antartica',flag:'🦭', outfit:'❄️', hint:'Vive na Antártida!',name:'Foca',      frase:'A foca-leopardo é o predador mais temido da Antártida — caça pinguins no gelo!', animal:true},
+  {id:'baleia',   cont:'antartica',flag:'🐋', outfit:'❄️', hint:'Vive no oceano gelado!',name:'Baleia', frase:'A baleia-azul pode ter 30 metros e pesar 180 toneladas — é o maior animal de sempre!', animal:true},
+  {id:'albatroz', cont:'antartica',flag:'🦅', outfit:'❄️', hint:'Voa sobre o gelo!', name:'Albatroz',  frase:'O albatroz consegue voar anos sem parar — um campeão do ar!', animal:true},
+
+  /* ── EUROPA extra ── */
+  {id:'franca',      cont:'europa',   flag:'🇫🇷', outfit:'🗼', hint:'Torre Eiffel',        name:'França',          frase:'A França tem a Torre Eiffel e é famosa pela moda e gastronomia!', animal:false},
+  {id:'italia',      cont:'europa',   flag:'🇮🇹', outfit:'🍕', hint:'Pizza italiana',      name:'Itália',          frase:'A Itália inventou a pizza e a massa — obrigado Itália!', animal:false},
+
+  /* ── ÁFRICA extra ── */
+  {id:'africasul',   cont:'africa',   flag:'🇿🇦', outfit:'🦏', hint:'Rinoceronte',         name:'África do Sul',   frase:'A África do Sul tem rinocerontes, elefantes e leões na natureza!', animal:false},
+  {id:'etiopia',     cont:'africa',   flag:'🇪🇹', outfit:'🏃', hint:'Campeões da corrida', name:'Etiópia',         frase:'A Etiópia tem os melhores maratonistas do mundo — correm muito rápido!', animal:false},
+
+  /* ── ÁSIA extra ── */
+  {id:'coreia',      cont:'asia',     flag:'🇰🇷', outfit:'🎤', hint:'K-Pop',               name:'Coreia do Sul',   frase:'A Coreia do Sul é a capital do K-Pop — música ouvida em todo o mundo!', animal:false},
+  {id:'vietname',    cont:'asia',     flag:'🇻🇳', outfit:'🎋', hint:'Chapéu cónico',       name:'Vietname',        frase:'No Vietname toda a gente usa chapéus cónicos de bambu para o sol!', animal:false},
+
+  /* ── AMÉRICAS extra ── */
+  {id:'argentina',   cont:'america', flag:'🇦🇷', outfit:'💃', hint:'Tango argentino',     name:'Argentina',       frase:'A Argentina inventou o tango — uma dança apaixonada e elegante!', animal:false},
+  {id:'canada',      cont:'america', flag:'🇨🇦', outfit:'🍁', hint:'Folha de bordo',      name:'Canadá',          frase:'O Canadá tem auroras boreais e é um dos países mais frios do mundo!', animal:false},
+
+  /* ── ANTÁRTIDA extra ── */
+  {id:'tubarao',     cont:'antartica',flag:'🦈', outfit:'❄️', hint:'Tubarão do gelo!',     name:'Tubarão-Leopardo',frase:'O tubarão-leopardo é um dos maiores predadores dos mares gelados da Antártida!', animal:true},
+  {id:'krill',       cont:'antartica',flag:'🦐', outfit:'❄️', hint:'Base da vida no gelo!',name:'Krill',           frase:'O krill é um camarão minúsculo que alimenta quase todos os animais da Antártida!', animal:true},
+];
+
+// fix total
+const REAL_TOTAL = ALL_CARDS.length;
+
+const CONT_NAMES={europa:'Europa',africa:'África',asia:'Ásia',america:'América',oceania:'Oceania',antartica:'Antártida'};
+const OK  =['Muito bem! ⭐','Correto! 🌍','Fantástico! 🚀','Excelente! 🌟','Boa! 🎈','Arrasas! 🎉'];
+const ERR =['Tenta outro continente! 💪','Não é esse! 🤔','Não desistas! 🤗','Força! 🌈','Olha bem! 👀'];
+const IDLE=['Que país é este? 🤔','Consegues! 🌟','Vamos lá! 💪','Dia da Criança! 🎈','Qual é o continente? 😉','Olha bem para a bandeira! 🏳️','Já falta pouco! ✨','Qual animal vive na Antártida? ❄️'];
+
+let currentLevel='hard'; // 'easy','medium','hard'
+let scoreOk=0,scoreErr=0;
+let comboCount=0,bonusActive=false,bonusCard=null;
+const contCounts={europa:0,africa:0,asia:0,america:0,oceania:0,antartica:0};
+const cardErrors={};
+let bubT=null,idleT=null;
+
+// update score display to match real total
+
+
+/* ══ AUDIO ══ */
+let ACX=null;
+function ensureAudio(){if(!ACX)ACX=new(window.AudioContext||window.webkitAudioContext)();if(ACX.state==='suspended')ACX.resume();}
+function tone(f,tp,t,d,v){try{const o=ACX.createOscillator(),g=ACX.createGain();o.connect(g);g.connect(ACX.destination);o.type=tp;o.frequency.value=f;g.gain.setValueAtTime(v,ACX.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,ACX.currentTime+t+d);o.start(ACX.currentTime+t);o.stop(ACX.currentTime+t+d+.01);}catch(e){}}
+const sndOk =()=>{ensureAudio();[[523,.08],[659,.18],[784,.28]].forEach(([f,t])=>tone(f,'sine',t,.4,.28));};
+const sndErr=()=>{ensureAudio();tone(180,'sawtooth',0,.3,.18);};
+const sndWin=()=>{ensureAudio();[[523,.08],[659,.18],[784,.28],[1047,.4],[1318,.54]].forEach(([f,t])=>tone(f,'triangle',t,.5,.28));};
+
+/* ══ SPEECH ══ */
+let ptVoice=null;
+function loadVoice(){const vs=speechSynthesis.getVoices();ptVoice=vs.find(v=>v.lang==='pt-PT')||vs.find(v=>v.lang.startsWith('pt'))||null;}
+speechSynthesis.addEventListener('voiceschanged',loadVoice);loadVoice();
+function say(txt){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='pt-PT';if(ptVoice)u.voice=ptVoice;u.rate=.88;u.pitch=1.1;speechSynthesis.speak(u);}catch(e){}}
+
+
+/* ══ COMBO ══ */
+const COMBO_MSGS = ['','','','3x Combo! 🔥','4x Combo! 💥','5x Combo! 🌟','6x Incrível! ⚡','7x Lendário! 👑','8x Imparável! 🚀'];
+function triggerCombo(n){
+  const msg = n < COMBO_MSGS.length ? COMBO_MSGS[n] : `${n}x Combo! 🏆`;
+  const stars = '⭐'.repeat(Math.min(n-2,5));
+  const el = document.createElement('div');
+  el.className = 'combo-pop';
+  el.innerHTML = `<div class="combo-label">${msg}</div><div class="combo-stars">${stars}</div>`;
+  document.getElementById('combo-pop-container').appendChild(el);
+  setTimeout(()=>el.remove(), 950);
+  sndCombo();
+  vib([40,30,40,30,80]);
+  // extra burst from center
+  burst(CV.width/2, CV.height/2, 35);
+}
+
+/* ══ BONUS CARD ══ */
+// Bonus appears every 5 correct answers (but not on win)
+const BONUS_INTERVAL = 5;
+let nextBonusAt = BONUS_INTERVAL;
+
+function maybeTriggerBonus(){
+  if(scoreOk !== nextBonusAt) return;
+  if(scoreOk >= getActiveCards().length) return; // don't show on last card
+  nextBonusAt += BONUS_INTERVAL;
+  // Pick a random card from ALL_CARDS not in active set, or any if all active
+  const inactive = ALL_CARDS.filter(card => !getActiveCards().find(ac => ac.id === card.id));
+  const pool = inactive.length >= 2 ? inactive : ALL_CARDS;
+  const card = pool[~~(Math.random() * pool.length)];
+  showBonus(card);
+}
+
+function showBonus(card){
+  bonusActive = true; bonusCard = card;
+  document.getElementById('bonus-flag').textContent   = card.flag;
+  document.getElementById('bonus-outfit').textContent = card.animal ? '' : card.outfit;
+  document.getElementById('bonus-name').textContent   = card.name;
+  document.getElementById('bonus-frase').textContent  = card.frase;
+  document.getElementById('bonus-dim').classList.add('show');
+  document.getElementById('bonus-card-wrap').classList.add('show');
+  sndBonus();
+  vib([80,50,80]);
+  say(`Carta Bónus! ${card.name}! ${card.frase}`);
+}
+
+function closeBonus(){
+  bonusActive = false;
+  document.getElementById('bonus-dim').classList.remove('show');
+  document.getElementById('bonus-card-wrap').classList.remove('show');
+}
+
+/* ══ FACT TOAST ══ */
+let factT=null;
+function showFact(msg){
+  clearTimeout(factT);
+  const el=document.getElementById('fact-toast');
+  el.textContent=msg;el.classList.add('show');
+  factT=setTimeout(()=>el.classList.remove('show'),4500);
+}
+
+/* ══ OVERALL PROGRESS ══ */
+function updateOverall(){
+  const pct=Math.round(scoreOk/getActiveCards().length*100);
+  document.getElementById('overall-fill').style.width=pct+'%';
+  document.getElementById('overall-pct').textContent=pct+'%';
+}
+
+/* ══ BUBBLE ══ */
+function bub(msg,speak=true){
+  clearTimeout(bubT);
+  const el=document.getElementById('bubble'),rb=document.getElementById('robot-svg');
+  el.textContent=msg;el.classList.add('show');
+  rb.classList.remove('bounce');void rb.offsetWidth;rb.classList.add('bounce');
+  if(speak){const c=msg.replace(/[\u{1F000}-\u{1FFFF}\u2600-\u27FF]/gu,'').trim();if(c)say(c);}
+  const dur=Math.max(3200,msg.replace(/[\u{1F000}-\u{1FFFF}\u2600-\u27FF]/gu,'').trim().length*80);
+  bubT=setTimeout(()=>el.classList.remove('show'),dur);
+}
+function sched(){clearTimeout(idleT);idleT=setTimeout(()=>{bub(IDLE[~~(Math.random()*IDLE.length)],false);sched();},12000);}
+const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p);}catch(e){}};
+
+/* ══ CONFETTI ══ */
+const CV=document.getElementById('confetti'),CTX=CV.getContext('2d');
+let pts=[],raf=null;
+const CLR=['#ff6b35','#FFD700','#ff6eb4','#7ee8ff','#34D399','#a78bfa','#FBBF24','#f472b6'];
+function resize(){CV.width=innerWidth;CV.height=innerHeight;}
+window.addEventListener('resize',resize);resize();
+function burst(x,y,n=22){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=Math.random()*6+2;pts.push({x,y,vx:Math.cos(a)*s*1.4,vy:Math.sin(a)*s-4,w:Math.random()*9+4,h:Math.random()*6+3,color:CLR[~~(Math.random()*CLR.length)],rot:Math.random()*360,rv:(Math.random()-.5)*12,life:1});}if(!raf)drawC();}
+function fullBurst(){for(let i=0;i<8;i++)setTimeout(()=>burst(Math.random()*CV.width,Math.random()*CV.height*.4,36),i*150);}
+function drawC(){CTX.clearRect(0,0,CV.width,CV.height);pts=pts.filter(p=>p.life>.01);pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.32;p.rot+=p.rv;p.life-=.016;CTX.save();CTX.translate(p.x,p.y);CTX.rotate(p.rot*Math.PI/180);CTX.globalAlpha=p.life;CTX.fillStyle=p.color;CTX.fillRect(-p.w/2,-p.h/2,p.w,p.h);CTX.restore();});raf=pts.length?requestAnimationFrame(drawC):null;}
+
+/* ══ CARD BUILDER ══ */
+function mkCard(card){
+  const d=document.createElement('div');
+  d.className='card'+(card.animal?' animal':'');
+  d.dataset.id=card.id;d.dataset.cont=card.cont;
+  if(card.animal){
+    d.innerHTML=`<span class="card-flag">${card.flag}</span><div class="card-name">${card.name}</div><div class="card-hint">${card.hint}</div>`;
+  } else {
+    d.innerHTML=`<span class="card-flag">${card.flag}</span><span class="card-outfit">${card.outfit}</span><div class="card-name">${card.name}</div><div class="card-hint">${card.hint}</div>`;
+  }
+  d.addEventListener('mousedown',e=>{e.preventDefault();ensureAudio();say(card.name);startDrag(d,e.clientX,e.clientY,card);document.addEventListener('mousemove',onMM);document.addEventListener('mouseup',onMU);},{passive:false});
+  d.addEventListener('touchstart',e=>{e.preventDefault();ensureAudio();say(card.name);startDrag(d,e.touches[0].clientX,e.touches[0].clientY,card);document.addEventListener('touchmove',onTM,{passive:false});document.addEventListener('touchend',onTE,{passive:false});},{passive:false});
+  return d;
+}
+
+/* ══ DRAG ══ */
+let ghost=null,src=null,srcCard=null,ox=0,oy=0;
+function startDrag(el,cx,cy,card){
+  src=el;srcCard=card;
+  const r=el.getBoundingClientRect();ox=cx-r.left;oy=cy-r.top;
+  ghost=el.cloneNode(true);ghost.classList.add('ghost');ghost.style.width=r.width+'px';ghost.style.height=r.height+'px';
+  document.body.appendChild(ghost);el.style.opacity='.2';moveG(cx,cy);sched();
+}
+function moveG(cx,cy){
+  if(!ghost)return;
+  ghost.style.left=(cx-ox)+'px';ghost.style.top=(cy-oy)+'px';
+  document.querySelectorAll('.cont-zone').forEach(z=>{const r=z.getBoundingClientRect();z.classList.toggle('drag-over',cx>=r.left&&cx<=r.right&&cy>=r.top&&cy<=r.bottom);});
+}
+function onMM(e){moveG(e.clientX,e.clientY);}
+function onTM(e){e.preventDefault();moveG(e.touches[0].clientX,e.touches[0].clientY);}
+function onMU(e){dropG(e.clientX,e.clientY);document.removeEventListener('mousemove',onMM);document.removeEventListener('mouseup',onMU);}
+function onTE(e){const t=e.changedTouches[0];dropG(t.clientX,t.clientY);document.removeEventListener('touchmove',onTM);document.removeEventListener('touchend',onTE);}
+
+function dropG(cx,cy){
+  if(!ghost||!src)return;
+  ghost.remove();ghost=null;
+  document.querySelectorAll('.cont-zone').forEach(z=>z.classList.remove('drag-over'));
+  let targetZone=null;
+  document.querySelectorAll('.cont-zone').forEach(z=>{const r=z.getBoundingClientRect();if(cx>=r.left&&cx<=r.right&&cy>=r.top&&cy<=r.bottom)targetZone=z;});
+
+  if(targetZone){
+    const dropped=targetZone.dataset.cont;
+    const correct=srcCard.cont;
+    if(dropped===correct){
+      src.remove();scoreOk++;contCounts[correct]++;
+      document.getElementById('score-ok').textContent=scoreOk;
+      const maxC=getActiveCards().filter(card=>card.cont===correct).length;
+      document.getElementById(`cnt-${correct}`).textContent=`${contCounts[correct]}/${maxC}`;
+      const pf=document.getElementById(`prog-${correct}`);
+      if(pf)pf.style.width=(contCounts[correct]/maxC*100)+'%';
+      const pc=document.createElement('div');
+      pc.className='placed-card';
+      pc.innerHTML=`<span class="pc-main">${srcCard.flag}</span><span class="pc-name">${srcCard.name}</span>`;
+      document.getElementById(`cards-${correct}`).appendChild(pc);
+      const zr=targetZone.getBoundingClientRect();
+      burst(zr.left+zr.width/2,zr.top+zr.height/2,20);
+      targetZone.classList.add('correct-flash');
+      setTimeout(()=>targetZone.classList.remove('correct-flash'),600);
+      comboCount++;
+      sndOk();vib([60,40,60]);
+      updateOverall();
+      if(comboCount>=3) triggerCombo(comboCount);
+      else bub(OK[~~(Math.random()*OK.length)],false);
+      showFact(srcCard.frase);
+      say(`Muito bem! ${srcCard.frase}`);
+      maybeTriggerBonus();
+      if(scoreOk===getActiveCards().length)setTimeout(winGame,700);
+    } else {
+      src.style.opacity='1';
+      src.classList.remove('wrong-shake');void src.offsetWidth;src.classList.add('wrong-shake');
+      src.style.borderColor='#ef4444';
+      setTimeout(()=>{src.classList.remove('wrong-shake');src.style.borderColor='';},600);
+      scoreErr++;
+      document.getElementById('score-err').textContent=scoreErr;
+      targetZone.classList.add('wrong-flash');
+      setTimeout(()=>targetZone.classList.remove('wrong-flash'),600);
+      comboCount=0;
+      sndErr();vib([120]);
+      cardErrors[srcCard.id]=(cardErrors[srcCard.id]||0)+1;
+      if(cardErrors[srcCard.id]>=2){
+        const hintZone=document.getElementById('zone-'+srcCard.cont);
+        if(hintZone){hintZone.style.transition='box-shadow .3s';hintZone.style.boxShadow='0 0 0 4px gold,0 0 20px rgba(255,200,0,.7)';setTimeout(()=>{hintZone.style.boxShadow='';},2200);}
+        bub(`É "${CONT_NAMES[srcCard.cont]}"! 👀`,true);
+      } else {
+        bub(ERR[~~(Math.random()*ERR.length)],true);
+      }
+    }
+  } else {
+    if(src)src.style.opacity='1';
+  }
+  src=null;srcCard=null;
+}
+
+/* ══ WIN ══ */
+function starsStr(n){return'⭐'.repeat(n)+'☆'.repeat(3-n);}
+function winGame(){
+  sndWin();vib([100,60,100,60,220]);fullBurst();
+  const stars=scoreErr===0?3:scoreErr<=6?2:1;
+  document.getElementById('win-stars').textContent=starsStr(stars);
+  document.getElementById('win-sub').textContent=
+    stars===3?'Perfeito! Conheces todos os continentes! 🏆':
+    stars===2?'Muito bem! Quase perfeito! 🌟':'Boa tentativa! Pratica mais! 💪';
+  const g=document.getElementById('win-grid');g.innerHTML='';
+  [{c:'europa',e:'🌍'},{c:'africa',e:'🌍'},{c:'asia',e:'🌏'},{c:'america',e:'🌎'},{c:'oceania',e:'🌏'},{c:'antartica',e:'❄️'}]
+    .forEach(({c,e})=>{const d=document.createElement('div');d.className=`win-pill cz-${c}`;d.textContent=`${e} ${CONT_NAMES[c]} ✓`;g.appendChild(d);});
+  document.getElementById('win-overlay').classList.add('show');
+  const lvlNames={easy:'nível Fácil',medium:'nível Médio',hard:'nível Difícil'};
+  say(`Parabéns! Completaste o ${lvlNames[currentLevel]}! És mesmo incrível!`);
+}
+
+
+/* ══ LEVEL SELECTION ══ */
+let selectedLevel='easy';
+const LVL_DESCS={
+  easy:'4 continentes · 12 cartões — perfeito para começar!',
+  medium:'6 continentes · 24 cartões — todos os países principais!',
+  hard:'6 continentes · 36 cartões — o desafio máximo! 🔥',
+};
+function selectLevel(level){
+  selectedLevel=level;
+  document.querySelectorAll('.level-bar .lvl-btn').forEach(b=>{
+    b.classList.toggle('active', b.textContent.toLowerCase().includes(
+      level==='easy'?'fácil':level==='medium'?'médio':'difícil'
+    ));
+  });
+  const d=document.getElementById('startLvlDesc');
+  if(d) d.textContent=LVL_DESCS[level];
+}
+
+function getActiveCards(){
+  const lv=LEVELS[currentLevel];
+  if(!lv.ids) return ALL_CARDS; // hard = all
+  return ALL_CARDS.filter(card=>lv.ids.includes(card.id));
+}
+
+function getActiveCont(){
+  return LEVELS[currentLevel].conts;
+}
+
+function startLevel(level){
+  if(!level) level=selectedLevel;
+  currentLevel=level;
+  document.getElementById('startScreen').classList.remove('active');
+  document.querySelector('header').style.display='';
+  // Show only relevant zones
+  document.querySelectorAll('.cont-zone').forEach(z=>{
+    const show = getActiveCont().includes(z.dataset.cont);
+    z.style.display = show ? '' : 'none';
+  });
+  // Update grid columns based on visible zones
+  const n = getActiveCont().length;
+  // Set base columns (CSS media queries will override on mobile)
+  const cols = n <= 4 ? 2 : 3;
+  document.querySelector('.continents-grid').style.gridTemplateColumns = `repeat(${cols},1fr)`;
+  // Store for responsive use
+  document.querySelector('.continents-grid').dataset.baseCols = cols;
+  init();
+  // Show level badge in header
+  const badges={easy:'🌱 Fácil',medium:'🌍 Médio',hard:'🔥 Difícil'};
+  document.getElementById('level-badge').textContent=badges[level];
+}
+
+function goToLevelScreen(){
+  document.getElementById('startScreen').classList.add('active');
+  document.querySelector('header').style.display='none';
+}
+
+function shuffle(arr){return[...arr].sort(()=>Math.random()-.5);}
+
+function init(){
+  scoreOk=0;scoreErr=0;
+  Object.keys(contCounts).forEach(k=>contCounts[k]=0);
+  Object.keys(cardErrors).forEach(k=>delete cardErrors[k]);
+  document.getElementById('score-ok').textContent='0';
+  const st=document.getElementById('score-total');if(st)st.textContent=getActiveCards().length;
+  document.getElementById('score-err').textContent='0';
+  getActiveCont().forEach(cont=>{
+    document.getElementById(`cards-${cont}`).innerHTML='';
+    const maxForCont=getActiveCards().filter(card=>card.cont===cont).length;
+    document.getElementById(`cnt-${cont}`).textContent=`0/${maxForCont}`;
+    const pf=document.getElementById(`prog-${cont}`);if(pf)pf.style.width='0%';
+  });
+  document.getElementById('win-overlay').classList.remove('show');
+  comboCount=0; bonusActive=false; nextBonusAt=BONUS_INTERVAL;
+  document.getElementById('overall-fill').style.width='0%';
+  document.getElementById('overall-pct').textContent='0%';
+  pts=[];CTX.clearRect(0,0,CV.width,CV.height);
+  const bank=document.getElementById('bank');
+  bank.querySelectorAll('.card').forEach(el=>el.remove());
+  shuffle(getActiveCards()).forEach(card=>bank.appendChild(mkCard(card)));
+  document.querySelectorAll('.card').forEach((c,i)=>{
+    c.style.opacity='0';c.style.transform='translateY(14px)';
+    c.style.transition=`opacity 0.35s ${i*0.035}s, transform 0.35s ${i*0.035}s cubic-bezier(.34,1.56,.64,1), box-shadow 0.2s`;
+    setTimeout(()=>{c.style.opacity='1';c.style.transform='translateY(0)';},50+i*40);
+  });
+}
+
+document.getElementById('btn-replay').addEventListener('click',()=>{goToLevelScreen();});
+document.getElementById('robot-svg').addEventListener('click',()=>{ensureAudio();bub(IDLE[~~(Math.random()*IDLE.length)],true);});
+
+window.addEventListener('load',()=>{
+  document.querySelector('header').style.display='none';
+  sched();
+});
+</script>
+</body>
+</html>
